@@ -26,6 +26,8 @@ from .metrics_logger import CameraMetricsLogger
 from .output import CsvOutput, MqttOutput, OutputSink
 from .transforms import compute_relative_pose
 
+from performance import PerformanceProfiler
+
 
 @dataclass
 class SessionSummary:
@@ -522,6 +524,8 @@ class CameraWorker:
 
         avg = frames / max(1e-6, (time.time() - t0))
         self.logger.info("summary frames=%d avg_fps=%.2f errors=%d", frames, avg, errors)
+
+        perf_profile("../logs/performance.csv")
 
         csv_path = str(Path(storage.session_dir) / "detections.csv")
         return SessionSummary(
